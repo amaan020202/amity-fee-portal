@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Amity University Fees Payment Portal</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    margin: 0;
+    padding: 0;
+  }
+  .container {
+    width: 100%;
+    max-width: 600px;
+    margin: 50px auto;
+    background: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  }
+  h2 {
+    margin-bottom: 20px;
+    text-align: center;
+    color: #003f7f;
+  }
+  label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+  }
+  input, select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+  button {
+    width: 100%;
+    padding: 12px;
+    background: #003f7f;
+    color: #fff;
+    font-size: 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 20px;
+  }
+  button:hover {
+    background: #002f5a;
+  }
+  #paymentSection {
+    display: none;
+    margin-top: 25px;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: #fafafa;
+  }
+  #result {
+    margin-top: 20px;
+    padding: 15px;
+    text-align: center;
+    border-radius: 4px;
+    display: none;
+  }
+  .error {
+    color: #b30000;
+  }
+  .fee-amount {
+    margin-top: 12px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #111;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h2>Amity University Fees Payment Portal</h2>
+
+  <label>Student Name</label>
+  <input type="text" id="nameInput" placeholder="Enter Student Name (case-sensitive)" />
+
+  <label>Student ID</label>
+  <input type="text" id="idInput" placeholder="Enter Student ID" />
+
+  <label>Course Name</label>
+  <input type="text" id="courseInput" placeholder="Enter Course Name" />
+
+  <button onclick="validateStudent()">Proceed</button>
+  
+  <div id="errorMsg" class="error"></div>
+
+  <div id="paymentSection">
+    <h3>Payment Options</h3>
+
+    <div id="feeAmount" class="fee-amount">Fee Amount: ₹ 149,000</div>
+
+    <label>Payment Method</label>
+    <select id="paymentMethod">
+      <option value="card">Credit/Debit Card</option>
+      <option value="upi">UPI</option>
+      <option value="netbank">Net Banking</option>
+      <option value="wallet">Wallets</option>
+      <option value="emi">EMI</option>
+      <option value="paylater">Pay Later</option>
+      <option value="challan">Bank Challan</option>
+    </select>
+
+
+    <label>Card Number</label>
+    <input type="text" id="cardNumber" placeholder="Enter card number" />
+
+    <label>CVV</label>
+    <input type="password" id="cardCvv" placeholder="Enter CVV" />
+
+    <label>Expiry Date</label>
+    <input type="text" id="cardExp" placeholder="MM/YY" />
+
+    <button onclick="processPayment()">Pay Now</button>
+
+    <div id="result"></div>
+  </div>
+</div>
+
+<script>
+  // Require exact case for name: 'Amaan Khan'
+  const CORRECT_NAME = 'Amaan Khan';
+  const CORRECT_ID = 'A100298786';
+  const FEE_AMOUNT = 149000; // in INR
+
+  function validateStudent() {
+    const name = document.getElementById("nameInput").value.trim();
+    const id = document.getElementById("idInput").value.trim().toUpperCase();
+
+    if (name === CORRECT_NAME && id === CORRECT_ID) {
+      document.getElementById("paymentSection").style.display = "block";
+      document.getElementById("errorMsg").innerHTML = "";
+      // show fee amount and set course value if empty
+      document.getElementById('feeAmount').textContent = 'Fee Amount: ₹ ' + FEE_AMOUNT.toLocaleString('en-IN');
+      // lock inputs to prevent change
+      document.getElementById('nameInput').value = CORRECT_NAME;
+      document.getElementById('idInput').value = CORRECT_ID;
+      document.getElementById('nameInput').setAttribute('readonly', true);
+      document.getElementById('idInput').setAttribute('readonly', true);
+    } else {
+      document.getElementById("paymentSection").style.display = "none";
+      // Provide specific invalid message depending on what's wrong
+      let msg = 'Invalid student details!';
+      if (name !== CORRECT_NAME && name.length > 0) msg = 'Invalid name. Please enter exactly: "Amaan Khan" (case-sensitive).';
+      if (id !== CORRECT_ID && id.length > 0 && name === CORRECT_NAME) msg = 'Invalid Student ID.';
+      document.getElementById("errorMsg").innerHTML = msg;
+    }
+  }
+
+  function processPayment() {
+    const resultDiv = document.getElementById("result");
+    resultDiv.style.display = "block";
+    resultDiv.style.background = "#ffcccc";
+    const txnRef = 'TXN-' + Math.floor(Math.random() * 90000000 + 10000000);
+    resultDiv.innerHTML = `<strong>Payment Failed!</strong><br/>Transaction Ref: ${txnRef}<br/>Amount: ₹ ${FEE_AMOUNT.toLocaleString('en-IN')}<br/>Please try again or contact the accounts office.`;
+  }
+</script>
+
+</body>
+</html>
